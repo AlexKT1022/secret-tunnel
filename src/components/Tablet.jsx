@@ -2,7 +2,6 @@ import { useAuth } from '../context/AuthContext';
 
 /** Button that attempts to use the token in context when clicked */
 const Tablet = () => {
-  // TODO: call authenticate when form is submitted
   const { authenticate } = useAuth();
 
   const handleAuthenticate = () => {

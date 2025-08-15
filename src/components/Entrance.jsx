@@ -2,7 +2,6 @@ import { useAuth } from '../context/AuthContext';
 
 /** Users can enter their name to receive a token from the API. */
 const Entrance = () => {
-  // TODO: call signup when form is submitted
   const { signup } = useAuth();
 
   const handleSignup = (FormData) => {
