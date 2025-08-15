@@ -1,5 +1,5 @@
 /** Users can only this component if they are authorized by the API. */
-export default function Tunnel() {
+const Tunnel = () => {
   return (
     <section>
       <p>The tablet vibrates and a jadeite chime rings through the air.</p>
@@ -10,4 +10,6 @@ export default function Tunnel() {
       <p>You step into the tunnel, and your journey continues.</p>
     </section>
   );
-}
+};
+
+export default Tunnel;

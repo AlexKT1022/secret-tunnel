@@ -1,14 +1,12 @@
 import { createContext, useContext, useState } from 'react';
 
 const API = 'https://fsa-jwt-practice.herokuapp.com';
-
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   const [token, setToken] = useState();
   const [location, setLocation] = useState('GATE');
 
-  // TODO: signup
   const signup = async (username) => {
     try {
       const res = await fetch(API + '/signup', {
@@ -29,9 +27,29 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  // TODO: authenticate
+  const authenticate = async () => {
+    try {
+      if (!token) {
+        throw new Error('No token found!');
+      }
 
-  const value = { location, signup };
+      const res = await fetch(API + '/authenticate', {
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      const data = await res.json();
+
+      console.log(data.message);
+
+      setLocation('TUNNEL');
+    } catch (err) {
+      console.error(err.message);
+    }
+  };
+
+  const value = { location, signup, authenticate };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };

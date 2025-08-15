@@ -1,6 +1,13 @@
+import { useAuth } from '../context/AuthContext';
+
 /** Button that attempts to use the token in context when clicked */
 const Tablet = () => {
   // TODO: call authenticate when form is submitted
+  const { authenticate } = useAuth();
+
+  const handleAuthenticate = () => {
+    authenticate();
+  };
 
   return (
     <section>
@@ -18,7 +25,7 @@ const Tablet = () => {
       <p>
         It holds out a rectangular stone tablet carved with an intricate design.
       </p>
-      <form>
+      <form action={handleAuthenticate}>
         <button>Place your palm upon the tablet.</button>
       </form>
     </section>
