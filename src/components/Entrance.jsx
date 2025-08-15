@@ -1,6 +1,15 @@
+import { useAuth } from '../context/AuthContext';
+
 /** Users can enter their name to receive a token from the API. */
 const Entrance = () => {
   // TODO: call signup when form is submitted
+  const { signup } = useAuth();
+
+  const handleSignup = (FormData) => {
+    const username = FormData.get('name');
+
+    signup(username);
+  };
 
   return (
     <>
@@ -15,7 +24,7 @@ const Entrance = () => {
         fixed on you. The one on the left opens its mouth, and with a deep,
         rumbling voice, it asks, {'"'}Who approaches? Speak your name.{'"'}
       </p>
-      <form>
+      <form action={handleSignup}>
         <label>
           Name
           <input name='name' />

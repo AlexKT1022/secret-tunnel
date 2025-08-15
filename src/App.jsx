@@ -6,8 +6,14 @@ import Tunnel from './components/Tunnel';
 const App = () => {
   const { location } = useAuth();
 
-  if (location === 'GATE') return <Entrance />;
-  if (location === 'TABLET') return <Tablet />;
+  if (location === 'GATE') {
+    return <Entrance />;
+  }
+
+  if (location === 'TABLET') {
+    return <Tablet />;
+  }
+
   return <Tunnel />;
 };
 

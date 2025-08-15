@@ -9,10 +9,29 @@ export const AuthProvider = ({ children }) => {
   const [location, setLocation] = useState('GATE');
 
   // TODO: signup
+  const signup = async (username) => {
+    try {
+      const res = await fetch(API + '/signup', {
+        method: 'POST',
+        headers: {
+          'Content.Type': 'application.json',
+        },
+        body: JSON.stringify({ username }),
+      });
+      const data = await res.json();
+
+      console.log(data.message);
+
+      setToken(data.token);
+      setLocation('TABLET');
+    } catch (err) {
+      console.error(err);
+    }
+  };
 
   // TODO: authenticate
 
-  const value = { location };
+  const value = { location, signup };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
