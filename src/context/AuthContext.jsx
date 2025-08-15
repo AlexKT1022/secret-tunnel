@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 
 const API = 'https://fsa-jwt-practice.herokuapp.com';
 const AuthContext = createContext();
@@ -18,10 +18,12 @@ export const AuthProvider = ({ children }) => {
       });
       const data = await res.json();
 
-      console.log(data.message);
-
       setToken(data.token);
       setLocation('TABLET');
+
+      sessionStorage.setItem('token', data.token);
+
+      console.log(data.message);
     } catch (err) {
       console.error(err);
     }
@@ -50,6 +52,18 @@ export const AuthProvider = ({ children }) => {
   };
 
   const value = { location, signup, authenticate };
+
+  useEffect(() => {
+    const storedToken = sessionStorage.getItem('token');
+
+    if (storedToken) {
+      console.log('token found!');
+
+      setToken(storedToken);
+
+      setLocation('TUNNEL');
+    }
+  }, []);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
